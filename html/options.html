@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabOut - Analytics & Settings</title>
+    <link rel="stylesheet" href="../css/options.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">TabOut</div>
+            <div class="subtitle">Advanced Analytics & Settings</div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="analytics">Analytics</button>
+            <button class="tab" data-tab="blocking">Blocking</button>
+            <button class="tab" data-tab="limits">Time Limits</button>
+            <button class="tab" data-tab="settings">Settings</button>
+        </div>
+        
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTimeToday">0h 0m</div>
+                    <div class="stat-label">Total Time Today</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value" id="blockedSitesCount">0</div>
+                    <div class="stat-label">Blocked Sites</div>
+                </div>
+
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">Top Sites by Time</div>
+                    <div class="sites-list" id="topSitesByTimeList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <div>Loading...</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Recently Opened</div>
+                    <div class="sites-list" id="topSitesList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <div>Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Blocking Tab -->
+        <div id="blocking" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">Blocked Sites</div>
+                    <div class="blocked-sites" id="blockedSitesList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <div>Loading...</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Add Blocked Site</div>
+                    <div class="form-group">
+                        <label class="form-label">Domain (e.g., facebook.com)</label>
+                        <input type="text" class="form-input" id="blockDomainInput" placeholder="Enter domain to block">
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-danger" id="addBlockedSite">Block Site</button>
+                        <button class="btn btn-warning" id="clearAllBlocks">Clear All Blocks</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Time Limits Tab -->
+        <div id="limits" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">Current Time Limits</div>
+                    <div class="sites-list" id="timeLimitsList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <div>Loading...</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Set Time Limit</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Domain</label>
+                            <input type="text" class="form-input" id="limitDomainInput" placeholder="e.g., youtube.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Minutes per day</label>
+                            <input type="number" class="form-input" id="limitMinutesInput" placeholder="30" min="1" max="1440">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" id="setTimeLimit">Set Limit</button>
+                        <button class="btn btn-warning" id="clearAllTimeLimits">Clear All Limits</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">Data Management</div>
+                    <div class="form-group">
+                        <button class="btn btn-primary" id="loadDemoData" style="margin-right: 0.5rem;">Load Demo Data</button>
+                        <button class="btn btn-danger" id="resetAllData">Reset All Data</button>
+                        <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">
+                            Load demo data to see the extension in action, or reset all data to start fresh.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">About TabOut</div>
+                    <div style="opacity: 0.8; line-height: 1.6;">
+                        <p><strong>Version:</strong> 1.0.0</p>
+                        <p><strong>Description:</strong> Smart tab tracking and website blocking for better digital wellness.</p>
+                        <p><strong>Features:</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Active tab time tracking</li>
+                            <li>Website blocking</li>
+                            <li>Daily time limits</li>
+                            <li>Analytics dashboard</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/options.js"></script>
+</body>
+</html>

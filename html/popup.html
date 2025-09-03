@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabOut - Quick Dashboard</title>
+    <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">TabOut</div>
+        <div class="subtitle">Smart Tab Tracking</div>
+    </div>
+    
+    <div class="content">
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <div>Loading your data...</div>
+        </div>
+        
+        <div id="content" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTime">0m</div>
+                    <div class="stat-label">Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="blockedSites">0</div>
+                    <div class="stat-label">Blocked</div>
+                </div>
+            </div>
+            
+            <div class="current-site" id="currentSiteCard" style="display: none;">
+                <div class="current-site-label">Currently on</div>
+                <div class="current-site-domain" id="currentDomain">Loading...</div>
+                <div class="current-site-time" id="currentTime">0m 0s</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="currentProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="top-sites">
+                <div class="section-title">
+                    <span>Top Sites</span>
+                </div>
+                <div id="topSitesList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">→</div>
+                        <div>Start browsing to see your top sites</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <a href="#" class="btn btn-primary" id="openOptions">Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

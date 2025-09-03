@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "TabOut - Smart Tab Tracker",
+  "version": "1.0.0",
+  "description": "Track your active tab usage, set time limits, and gain insights into your browsing habits for better digital wellness.",
+  
+  "permissions": [
+    "tabs",
+    "storage",
+    "declarativeNetRequest",
+    "alarms",
+    "notifications"
+  ],
+  
+  
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  
+  "action": {
+    "default_popup": "html/popup.html",
+    "default_title": "TabOut - View your browsing analytics",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  
+  "options_page": "html/options.html",
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "blocking_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["html/blocked.html", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
